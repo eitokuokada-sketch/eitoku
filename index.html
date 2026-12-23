@@ -521,14 +521,15 @@
         <div class="header">
             <h1>📊 TDnet AI適時開示ラボ</h1>
             <div class="update-info">
-                <p>最終更新: 2026/12/24 00:03:10</p>
+                <p>最終更新: 2026/12/24 08:03:10</p>
             </div>
         </div>
 
         <!-- コントロール（日付・市場区分・判定） -->
         <div class="controls-container">
             <select class="date-select" id="dateSelect">
-                <option value="20261223" selected>前営業日 2026年12月23日</option>
+                <option value="20261224" selected>最終営業日 2026年12月24日</option>
+                <option value="20261223" >前営業日 2026年12月23日</option>
                 <option value="20261222" >前々営業日 2026年12月22日</option>
             </select>
 
@@ -564,6 +565,31 @@
 
     <script>
         const analysisData = {
+  "20261224": {
+    "date": "2026年12月24日",
+    "label": "最終営業日",
+    "prime": [
+      {
+        "time": "08:00",
+        "code": "4091",
+        "company": "日本酸素ホールディングス",
+        "sentiment": "neutral",
+        "score": 0.0,
+        "positive_score": 0.0,
+        "negative_score": 0.0,
+        "has_content": false,
+        "market": "プライム",
+        "content_count": 0,
+        "total_count": 1,
+        "title": "サーモス事業の資本再編に関するお知らせ",
+        "reason": "スコア判定: 中立的な開示",
+        "pdf_url": "https://www.release.tdnet.info/inbs/140120261223501283.pdf",
+        "ai_evaluation": ""
+      }
+    ],
+    "standard": [],
+    "growth": []
+  },
   "20261223": {
     "date": "2026年12月23日",
     "label": "前営業日",
@@ -5012,7 +5038,7 @@
 };
         
         // localStorageから状態を復元
-        let currentDate = localStorage.getItem('tdnet_currentDate') || '20261223';
+        let currentDate = localStorage.getItem('tdnet_currentDate') || '20261224';
         let currentSentiment = localStorage.getItem('tdnet_currentSentiment') || 'positive';
         let currentMarket = localStorage.getItem('tdnet_currentMarket') || 'prime';
         const validSentiments = ['positive', 'neutral', 'negative'];
